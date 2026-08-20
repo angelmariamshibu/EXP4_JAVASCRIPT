@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Experiment 4 - JavaScript Applications</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container mt-4 mb-5">
+
+        <h1 class="text-center mb-4">
+            JavaScript Applications
+        </h1>
+
+        <!-- Task 1 -->
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h3>Task 1: Product Bill</h3>
+
+                <p>
+                    Calculate the total bill and apply a 10% discount
+                    if the total exceeds ₹2000.
+                </p>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="calculateBill()">
+                    Calculate Bill
+                </button>
+
+                <div id="billResult" class="mt-3"></div>
+
+            </div>
+        </div>
+
+        <!-- Task 2 -->
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h3>Task 2: Button Events</h3>
+
+                <p>
+                    Click a button to change its own text
+                    using the <b>this</b> keyword.
+                </p>
+
+                <button
+                    class="btn btn-primary me-2"
+                    onclick="changeText(this)">
+                    Submit
+                </button>
+
+                <button
+                    class="btn btn-danger me-2"
+                    onclick="changeText(this)">
+                    Cancel
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    onclick="changeText(this)">
+                    Reset
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Task 3 -->
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h3>Task 3: Character Counter</h3>
+
+                <label class="form-label">
+                    Enter text:
+                </label>
+
+                <textarea
+                    id="message"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Type something..."
+                    oninput="countCharacters()"></textarea>
+
+                <p class="mt-3">
+                    Number of Characters:
+                    <span id="charCount" class="fw-bold">0</span>
+                </p>
+
+            </div>
+        </div>
+
+        <!-- Task 4 -->
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h3>Task 4: Registration Form</h3>
+
+                <form onsubmit="return validateForm()">
+
+                    <label class="form-label">
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        class="form-control mb-3"
+                        placeholder="Enter name">
+
+                    <label class="form-label">
+                        Mobile Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="mobile"
+                        class="form-control mb-3"
+                        placeholder="Enter 10 digit mobile number">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input
+                        type="text"
+                        id="email"
+                        class="form-control mb-3"
+                        placeholder="Enter email">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        class="form-control mb-3"
+                        placeholder="Enter password">
+
+                    <label class="form-label">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        class="form-control mb-3"
+                        placeholder="Confirm password">
+
+                    <label class="form-label">
+                        Gender
+                    </label>
+
+                    <div class="mb-3">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="Male">
+                        Male
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="Female"
+                            class="ms-3">
+                        Female
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="Other"
+                            class="ms-3">
+                        Other
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+                        Register
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="btn btn-secondary ms-2">
+                        Clear
+                    </button>
+
+                </form>
+
+                <div id="formResult" class="mt-3"></div>
+
+            </div>
+        </div>
+
+        <!-- Task 5 -->
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h3>Task 5: Nested Callbacks</h3>
+
+                <p>
+                    Select Food → Confirm Order → Prepare Food →
+                    Assign Delivery Partner → Deliver Food
+                </p>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="startFoodDelivery()">
+                    Start Food Delivery
+                </button>
+
+                <div id="foodResult" class="mt-3"></div>
+
+            </div>
+        </div>
+
+        <!-- Task 6 -->
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h3>Task 6: Promise Chaining</h3>
+
+                <p>
+                    Select Product → Check Availability → Add to Cart →
+                    Make Payment → Generate Order Confirmation
+                </p>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="startProductOrder()">
+                    Place Product Order
+                </button>
+
+                <div id="productResult" class="mt-3"></div>
+
+            </div>
+        </div>
+
+        <!-- Task 7 -->
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h3>Task 7: Async/Await</h3>
+
+                <p>
+                    Select Movie → Check Seat Availability → Reserve Seat →
+                    Make Payment → Generate Ticket
+                </p>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="startMovieBooking()">
+                    Book Movie Ticket
+                </button>
+
+                <div id="movieResult" class="mt-3"></div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Task 1
+        function calculateBill() {
+
+            let prices = [500, 800, 1200, 300];
+
+            let total = 0;
+
+            for (let price of prices) {
+                total = total + price;
+            }
+
+            let discount = 0;
+
+            if (total > 2000) {
+                discount = total * 0.10;
+            }
+
+            let finalAmount = total - discount;
+
+            document.getElementById("billResult").innerHTML =
+                "<div class='alert alert-success'>" +
+                "<b>Product Prices:</b> ₹" +
+                prices.join(", ₹") +
+                "<br>" +
+                "<b>Total Bill:</b> ₹" +
+                total +
+                "<br>" +
+                "<b>Discount:</b> ₹" +
+                discount +
+                "<br>" +
+                "<b>Final Amount:</b> ₹" +
+                finalAmount +
+                "</div>";
+        }
+
+        // Task 2
+        function changeText(button) {
+            button.innerHTML = "Clicked!";
+        }
+
+        // Task 3
+        function countCharacters() {
+
+            let text =
+                document.getElementById("message").value;
+
+            let count = text.length;
+
+            document.getElementById("charCount").innerHTML =
+                count;
+        }
+
+        // Task 4
+        function validateForm() {
+
+            let name =
+                document.getElementById("name").value.trim();
+
+            let mobile =
+                document.getElementById("mobile").value.trim();
+
+            let email =
+                document.getElementById("email").value.trim();
+
+            let password =
+                document.getElementById("password").value;
+
+            let confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            let gender =
+                document.querySelector(
+                    'input[name="gender"]:checked'
+                );
+
+            let errors = [];
+
+            if (name === "") {
+                errors.push("Name is required.");
+            }
+            else if (!/^[A-Za-z ]+$/.test(name)) {
+                errors.push("Name should contain only letters.");
+            }
+
+            if (mobile === "") {
+                errors.push("Mobile number is required.");
+            }
+            else if (!/^[0-9]{10}$/.test(mobile)) {
+                errors.push(
+                    "Mobile number must contain exactly 10 digits."
+                );
+            }
+
+            if (email === "") {
+                errors.push("Email is required.");
+            }
+            else if (
+                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+            ) {
+                errors.push("Enter a valid email address.");
+            }
+
+            if (password === "") {
+                errors.push("Password is required.");
+            }
+            else if (password.length < 6) {
+                errors.push(
+                    "Password must contain at least 6 characters."
+                );
+            }
+
+            if (confirmPassword === "") {
+                errors.push("Confirm password is required.");
+            }
+            else if (password !== confirmPassword) {
+                errors.push("Passwords do not match.");
+            }
+
+            if (!gender) {
+                errors.push("Please select gender.");
+            }
+
+            if (errors.length > 0) {
+
+                document.getElementById("formResult").innerHTML =
+                    "<div class='alert alert-danger'>" +
+                    errors.join("<br>") +
+                    "</div>";
+
+                return false;
+            }
+
+            document.getElementById("formResult").innerHTML =
+                "<div class='alert alert-success'>" +
+                "Registration Successful!" +
+                "</div>";
+
+            return false;
+        }
+
+        // Task 5
+        function selectFood(callback) {
+
+            setTimeout(function () {
+
+                showFoodMessage("1. Food selected.");
+
+                callback();
+
+            }, 1000);
+        }
+
+        function confirmOrder(callback) {
+
+            setTimeout(function () {
+
+                showFoodMessage("2. Order confirmed.");
+
+                callback();
+
+            }, 1000);
+        }
+
+        function prepareFood(callback) {
+
+            setTimeout(function () {
+
+                showFoodMessage("3. Food prepared.");
+
+                callback();
+
+            }, 1000);
+        }
+
+        function assignDeliveryPartner(callback) {
+
+            setTimeout(function () {
+
+                showFoodMessage(
+                    "4. Delivery partner assigned."
+                );
+
+                callback();
+
+            }, 1000);
+        }
+
+        function deliverFood(callback) {
+
+            setTimeout(function () {
+
+                showFoodMessage("5. Food delivered.");
+
+                callback();
+
+            }, 1000);
+        }
+
+        function startFoodDelivery() {
+
+            document.getElementById("foodResult").innerHTML =
+                "<b>Starting Food Delivery...</b><br><br>";
+
+            selectFood(function () {
+
+                confirmOrder(function () {
+
+                    prepareFood(function () {
+
+                        assignDeliveryPartner(function () {
+
+                            deliverFood(function () {
+
+                                showFoodMessage(
+                                    "<b>" +
+                                    "Food delivery completed successfully!" +
+                                    "</b>"
+                                );
+
+                            });
+
+                        });
+
+                    });
+
+                });
+
+            });
+        }
+
+        function showFoodMessage(message) {
+
+            document.getElementById("foodResult").innerHTML +=
+                message + "<br>";
+        }
+
+        // Task 6
+        function selectProduct() {
+
+            return new Promise(function (resolve) {
+
+                setTimeout(function () {
+
+                    showProductMessage(
+                        "1. Product selected."
+                    );
+
+                    resolve();
+
+                }, 1000);
+            });
+        }
+
+        function checkAvailability() {
+
+            return new Promise(function (resolve, reject) {
+
+                setTimeout(function () {
+
+                    let available = true;
+
+                    if (available) {
+
+                        showProductMessage(
+                            "2. Product is available."
+                        );
+
+                        resolve();
+
+                    }
+                    else {
+
+                        reject(
+                            "Product is unavailable."
+                        );
+                    }
+
+                }, 1000);
+            });
+        }
+
+        function addToCart() {
+
+            return new Promise(function (resolve) {
+
+                setTimeout(function () {
+
+                    showProductMessage(
+                        "3. Product added to cart."
+                    );
+
+                    resolve();
+
+                }, 1000);
+            });
+        }
+
+        function makePayment() {
+
+            return new Promise(function (resolve) {
+
+                setTimeout(function () {
+
+                    showProductMessage(
+                        "4. Payment successful."
+                    );
+
+                    resolve();
+
+                }, 1000);
+            });
+        }
+
+        function generateOrderConfirmation() {
+
+            return new Promise(function (resolve) {
+
+                setTimeout(function () {
+
+                    showProductMessage(
+                        "5. Order confirmation generated."
+                    );
+
+                    resolve();
+
+                }, 1000);
+            });
+        }
+
+        function startProductOrder() {
+
+            document.getElementById("productResult").innerHTML =
+                "<b>Starting Product Order...</b><br><br>";
+
+            selectProduct()
+                .then(checkAvailability)
+                .then(addToCart)
+                .then(makePayment)
+                .then(generateOrderConfirmation)
+                .then(function () {
+
+                    showProductMessage(
+                        "<b>" +
+                        "Product order completed successfully!" +
+                        "</b>"
+                    );
+
+                })
+                .catch(function (error) {
+
+                    showProductMessage(
+                        "<b>Error:</b> " + error
+                    );
+
+                });
+        }
+
+        function showProductMessage(message) {
+
+            document.getElementById("productResult").innerHTML +=
+                message + "<br>";
+        }
+
+        // Task 7
+        function selectMovie() {
+
+            return new Promise(function (resolve) {
+
+                setTimeout(function () {
+
+                    showMovieMessage(
+                        "1. Movie selected."
+                    );
+
+                    resolve();
+
+                }, 1000);
+            });
+        }
+
+        function checkSeatAvailability() {
+
+            return new Promise(function (resolve, reject) {
+
+                setTimeout(function () {
+
+                    let seatsAvailable = true;
+
+                    if (seatsAvailable) {
+
+                        showMovieMessage(
+                            "2. Seat is available."
+                        );
+
+                        resolve();
+
+                    }
+                    else {
+
+                        reject(
+                            "No seats available."
+                        );
+                    }
+
+                }, 1000);
+            });
+        }
+
+        function reserveSeat() {
+
+            return new Promise(function (resolve) {
+
+                setTimeout(function () {
+
+                    showMovieMessage(
+                        "3. Seat reserved."
+                    );
+
+                    resolve();
+
+                }, 1000);
+            });
+        }
+
+        function moviePayment() {
+
+            return new Promise(function (resolve) {
+
+                setTimeout(function () {
+
+                    showMovieMessage(
+                        "4. Payment successful."
+                    );
+
+                    resolve();
+
+                }, 1000);
+            });
+        }
+
+        function generateTicket() {
+
+            return new Promise(function (resolve) {
+
+                setTimeout(function () {
+
+                    showMovieMessage(
+                        "5. Ticket generated."
+                    );
+
+                    resolve();
+
+                }, 1000);
+            });
+        }
+
+        async function startMovieBooking() {
+
+            document.getElementById("movieResult").innerHTML =
+                "<b>Starting Movie Booking...</b><br><br>";
+
+            try {
+
+                await selectMovie();
+                await checkSeatAvailability();
+                await reserveSeat();
+                await moviePayment();
+                await generateTicket();
+
+                showMovieMessage(
+                    "<b>" +
+                    "Movie booking completed successfully!" +
+                    "</b>"
+                );
+
+            }
+            catch (error) {
+
+                showMovieMessage(
+                    "<b>Booking failed:</b> " +
+                    error
+                );
+            }
+        }
+
+        function showMovieMessage(message) {
+
+            document.getElementById("movieResult").innerHTML +=
+                message + "<br>";
+        }
+
+    </script>
+
+</body>
+
+</html>
